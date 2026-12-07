@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#14202b">
+<title>桌游大厅</title>
+<style>
+html,body{margin:0;height:100%;background:#14202b;color:#e8eef3;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.box{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{width:100%;max-width:320px;background:#1d2d3b;border:1px solid #2c4153;border-radius:14px;padding:22px 20px;text-align:center}
+h1{font-size:19px;margin:0 0 6px;letter-spacing:1px}
+p{font-size:13px;color:#9fb2c2;margin:0 0 16px}
+input{width:100%;box-sizing:border-box;font-size:17px;padding:11px 12px;border-radius:9px;border:1px solid #2c4153;background:#14202b;color:#e8eef3;outline:none;text-align:center}
+input:focus{border-color:#e0b04f}
+button{margin-top:12px;width:100%;font-size:16px;padding:11px;border:0;border-radius:9px;background:#e0b04f;color:#14202b;font-weight:600}
+.err{color:#ff8a80;font-size:13px;min-height:18px;margin-top:10px}
+</style></head>
+<body>
+<div class="box" id="lock" style="display:none"><form class="card" id="f">
+<h1>桌游大厅</h1><p>请输入进入密码</p>
+<input id="pw" type="password" autocomplete="current-password" autofocus>
+<button type="submit" id="btn">进入</button><div class="err" id="err"></div>
+</form></div>
+<script>
+(function(){
+var SALT="dG88IlkEQZlEPsAQMnHo+A==", ITER=600000, IV="UXswwbLSCzFJalaB", CT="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", KEYNAME="yyq_games_key_v1";
+function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
+function ub64(u){var s="";for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s);}
+async function open_(raw){
+  var key=await crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]);
+  var plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(IV)},key,b64(CT));
+  var html=await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+  document.open();document.write(html);document.close();
+}
+async function derive(pw){
+  var base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]);
+  var bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:b64(SALT),iterations:ITER,hash:"SHA-256"},base,256);
+  return new Uint8Array(bits);
+}
+function showLock(){document.getElementById("lock").style.display="flex";setTimeout(function(){document.getElementById("pw").focus();},50);}
+var saved=null;try{saved=localStorage.getItem(KEYNAME);}catch(e){}
+if(saved){open_(b64(saved)).catch(function(){try{localStorage.removeItem(KEYNAME);}catch(e){}showLock();});}
+else showLock();
+document.getElementById("f").addEventListener("submit",async function(e){
+  e.preventDefault();var btn=document.getElementById("btn"),err=document.getElementById("err");
+  btn.disabled=true;btn.textContent="验证中…";err.textContent="";
+  try{var raw=await derive(document.getElementById("pw").value);
+    try{localStorage.setItem(KEYNAME,ub64(raw));}catch(x){}
+    await open_(raw);
+  }catch(x){err.textContent="密码不对，请再试一次";btn.disabled=false;btn.textContent="进入";try{localStorage.removeItem(KEYNAME);}catch(y){}}
+});
+})();
+</script></body></html>
